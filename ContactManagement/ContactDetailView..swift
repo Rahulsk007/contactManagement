@@ -30,7 +30,19 @@ struct ContactDetailView: View {
                 ForEach(contact.phoneNumber) {phone in
                     PhoneRow(phone: phone)
                 }
-                .onDelete(perform: deletePhones)
+                .onDelete { offsets in
+                    // IndexSet is a special kind of array which contains indexes of elements of an array
+                    // offsets in this closure contains the indexes of the elements we want to delete.
+                    // In the current scenario, since we are deleting only one element at a time,
+                    // offsets will only contain one item.
+                    
+                    for index in offsets {
+                        print(index)
+                        
+                        let phone = contact.phoneNumber.remove(at: index)
+                        context.delete(phone)
+                    }
+                }
                 
                 Button("Add Phone", systemImage: "plus"){
                     addPhone()
@@ -68,7 +80,25 @@ struct ContactDetailView: View {
     
     
     private func deletePhones(at offsets: IndexSet) {
+        // Map is used to convert an array of one type to an array of another type.
+        // Here offset, which is of type IndexSet acts as an array of Int.
+        // With the help of .map() function, we obtain an array of PhoneNumberModel.
+        // In this particular case, since the offsets contain the indexes of the items
+        // we want to delete, in order to obtain an array of PhoneNumberModel which contains
+        // the items respective to the indexes in offsets, we use the map function.
+        //
+        //
+        // Let's say we have this PhoneNumberModel array -> [1111111, 222222, 3333333]
+        //
+        // While deleting 222222, offsets will be [1]. 1 is the index of 222222.
+        //
+        // Now, while using the map function on [1], the map function returns an array
+        // of PhoneNumberModel which contains only one item whose value is 222222.
+        //
+        // [1].map() -> [PhoneNumberModel(222222)]
+        //
         let items = offsets.map { contact.phoneNumber[$0] }
+        
         contact.phoneNumber.remove(atOffsets: offsets)
         for item in items {
             context.delete(item)
