@@ -38,13 +38,16 @@ struct ContactImportService{
                     )
                     for number in item.phoneNumbers{
                         let phone = PhoneNumberModel(number: number)
+                        contact.phoneNumber.append(phone)
                     }
                     for email in item.emails{
                         let email = EmailModel(email: email)
+                        contact.email.append(email)
                     }
                     
                     //Insert contact
                     context.insert(contact)
+                    
                 }
             
             try context.save()

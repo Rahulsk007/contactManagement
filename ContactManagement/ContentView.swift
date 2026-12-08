@@ -37,7 +37,7 @@ struct ContactListView: View {
         )
     }
     var body: some View {
-       
+        
         List(contacts) { contact in
             
             NavigationLink {
@@ -49,12 +49,12 @@ struct ContactListView: View {
                     Text("\(contact.firstName) \(contact.lastName)")
                         .font(.headline)
                     
-                    Text("\(contact.phoneNumber.count) phone numbers • \(contact.email.count) emails")
+                    Text("\(contact.phoneNumber.count) phone numbers \(Image(systemName: "beats.earphones")) \(contact.email.count) emails")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
             }
         }
-
+        
     }
 }
