@@ -11,7 +11,6 @@ import SwiftData
 @Model
 final class PhoneNumberModel {
     var number: String
-    
     var contact: ContactModel?
     
     init(number: String) {

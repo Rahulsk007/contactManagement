@@ -21,6 +21,8 @@ struct ContentView: View  {
 
 
 struct ContactListView: View {
+    //We need this to delete contacts from swiftData
+    @Environment(\.modelContext) private var context
     
     @Query private var contacts: [ContactModel]
     
@@ -38,20 +40,31 @@ struct ContactListView: View {
     }
     var body: some View {
         
-        List(contacts) { contact in
-            
-            NavigationLink {
-                ContactDetailView(contact: contact)
-            } label: {
-                
-                VStack(alignment: .leading, spacing: 5) {
+        List {
+            ForEach(contacts) { contact in
+                NavigationLink {
+                    ContactDetailView(contact: contact)
+                } label: {
+                    VStack(alignment: .leading, spacing: 5) {
+                        Text("\(contact.firstName) \(contact.lastName)")
+                            .font(.headline)
+                        Text("\(contact.phoneNumber.count) Phone Number • \(contact.email.count) Email")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+            }
+            // Delete Contact by swiped
+            // offsets = the positions of the rows we swiped
+            .onDelete{ offsets in
+                for index in offsets {
+                    // Find the contact at that position
+                    print(index)
+                    let contact = contacts[index]
                     
-                    Text("\(contact.firstName) \(contact.lastName)")
-                        .font(.headline)
-                    
-                    Text("\(contact.phoneNumber.count) phone numbers \(Image(systemName: "beats.earphones")) \(contact.email.count) emails")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
+                    // Delete it from SwiftData.
+                    // Its phones and emails are deleted too (because of we use .cascade into ContactModel ).
+                    context.delete(contact)
                 }
             }
         }
