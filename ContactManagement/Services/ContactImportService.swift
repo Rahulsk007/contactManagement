@@ -11,18 +11,20 @@
 import Foundation
 import SwiftData
 
+
+//Copies contacts from JSON into SwiftData, one time only.
 struct ContactImportService{
     
     static func importContactsIntoSwiftData(context: ModelContext) {
         
-        // Check If Contacts already isto SwiftData's database
+        // Check If Contacts already in SwiftData's database
         let descriptor = FetchDescriptor<ContactModel>()
         
         do{
             let existingContacts = try context.fetch(descriptor)
             
             guard existingContacts.isEmpty else{
-                print("Contacts are already importted JSON to SwiftData Data base")
+                print("Contacts are already imported JSON to SwiftData Database")
                 return
             }
                 
@@ -53,7 +55,7 @@ struct ContactImportService{
             try context.save()
             print("Contacts imported successfully JSON to swiftData")
         }catch{
-            print("IMPORT ERRIR: \(error)")
+            print("IMPORT ERROR: \(error)")
         }
     }
 }

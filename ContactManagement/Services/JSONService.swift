@@ -12,7 +12,7 @@ struct JSONService {
     
     static func loadContacts() -> [ContactData] {
         
-        // fiend the data file
+        // find the data file
         guard let url = Bundle.main.url(forResource: "contacts", withExtension: "json") else {
             print("JSON File not found")
             return []
