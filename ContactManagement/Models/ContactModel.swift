@@ -12,6 +12,7 @@ import SwiftData
 final class ContactModel {
     var firstName: String
     var lastName: String
+    var imageDirectory: String?
     
     @Relationship(deleteRule: .cascade, inverse: \PhoneNumberModel.contact)
     var phoneNumber: [PhoneNumberModel] = []
